@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create stylish, creative and copy-ready fancy text in English and Hindi.">
+    <title>FancyText Studio — Stylish Text &amp; Font Generator</title>
+
+    <!-- Clean modern font pairing with Hindi (Devanagari) support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Decorative ambient blobs -->
+    <div class="background-shape shape-one" aria-hidden="true"></div>
+    <div class="background-shape shape-two" aria-hidden="true"></div>
+    <div class="background-shape shape-three" aria-hidden="true"></div>
+
+    <main class="container">
+
+        <!-- TOP BAR -->
+        <nav class="topbar">
+            <div class="brand">
+                <span class="brand-logo" aria-hidden="true">✦</span>
+                <span>FancyText<strong>Studio</strong></span>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="badge">✨ English + हिंदी</span>
+                <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle Dark / Light Theme">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero">
+            <h1>
+                Make Your Text
+                <span class="gradient-text">Extraordinary.</span>
+            </h1>
+            <p>
+                Transform ordinary words into 40+ stylish Unicode fonts, aesthetic frames, and decorative text ready for Instagram, WhatsApp, gaming &amp; bios.
+            </p>
+        </section>
+
+        <!-- MAIN GENERATOR -->
+        <section class="generator-card">
+            <div class="section-top">
+                <div>
+                    <h2>Type or paste your text</h2>
+                    <p>Live preview updates instantly as you type.</p>
+                </div>
+                <div class="stats-pills">
+                    <span id="charCount" class="stat-pill">0 chars</span>
+                    <span id="wordCount" class="stat-pill">0 words</span>
+                </div>
+            </div>
+
+            <div class="input-wrapper">
+                <textarea
+                    id="textInput"
+                    placeholder="Type something cool... (e.g., FancyText or नमस्ते दुनिया)"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                ></textarea>
+            </div>
+
+            <!-- QUICK EXAMPLES -->
+            <div class="examples">
+                <span class="examples-label">Try:</span>
+                <button class="example-btn" type="button" data-text="Hello World">Hello World</button>
+                <button class="example-btn" type="button" data-text="Aesthetic Vibes">Aesthetic Vibes</button>
+                <button class="example-btn" type="button" data-text="Dream Big 2026">Dream Big 2026</button>
+                <button class="example-btn" type="button" data-text="Gamer Pro">Gamer Pro</button>
+                <button class="example-btn" type="button" data-text="नमस्ते दुनिया">नमस्ते दुनिया</button>
+                <button class="example-btn" type="button" data-text="जय हिंद">जय हिंद</button>
+                <button class="example-btn" type="button" data-text="शुभ प्रभात">शुभ प्रभात</button>
+            </div>
+
+            <!-- ACTION ROW -->
+            <div class="action-row">
+                <div class="left-actions">
+                    <button id="surpriseBtn" class="primary-soft-btn" type="button">
+                        ✨ Surprise Me
+                    </button>
+                    <button id="randomDecorBtn" class="secondary-btn" type="button" title="Copy a random fancy style">
+                        🎲 Copy Random
+                    </button>
+                </div>
+                <button id="clearBtn" class="secondary-btn danger-hover" type="button">
+                    🗑️ Clear
+                </button>
+            </div>
+        </section>
+
+        <!-- FILTER & SEARCH BAR -->
+        <section class="controls-bar">
+            <div class="filter-tabs" role="tablist" aria-label="Style categories">
+                <button class="filter-tab active" type="button" data-category="all">All Styles</button>
+                <button class="filter-tab" type="button" data-category="fonts">Stylish Fonts</button>
+                <button class="filter-tab" type="button" data-category="decorated">Aesthetic Frames</button>
+                <button class="filter-tab" type="button" data-category="effects">Effects &amp; Glitch</button>
+                <button class="filter-tab" type="button" data-category="hindi">Hindi Friendly</button>
+                <button class="filter-tab" type="button" data-category="favorites">❤️ Favorites (<span id="favCount">0</span>)</button>
+            </div>
+
+            <div class="search-box">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input id="styleSearch" type="search" placeholder="Search style name..." aria-label="Search styles">
+            </div>
+        </section>
+
+        <!-- RESULT HEADER -->
+        <section class="result-header">
+            <div>
+                <p class="small-label">GENERATED STYLES</p>
+                <h2>Pick your favorite <span id="visibleCount" class="count-badge">0</span></h2>
+            </div>
+
+            <button id="copyAllBtn" class="copy-all-btn" type="button">
+                📋 Copy All Styles
+            </button>
+        </section>
+
+        <!-- RESULTS GRID -->
+        <section id="results" class="results-grid" aria-live="polite"></section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-line"></div>
+            <p>
+                <strong>FancyText Studio</strong>
+                <span>•</span>
+                College Mini Project
+                <span>•</span>
+                Built with HTML, CSS &amp; Vanilla JS
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- FLOATING TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
